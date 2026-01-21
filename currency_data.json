@@ -1,0 +1,2106 @@
+[
+  {
+    "country": "Abkhazia",
+    "currency": "阿布哈茲阿沙",
+    "symbol": "",
+    "iso_code": "",
+    "fractional_unit": "",
+    "number_base": ""
+  },
+  {
+    "country": "Abkhazia",
+    "currency": "俄罗斯卢布",
+    "symbol": "₽",
+    "iso_code": "RUB",
+    "fractional_unit": "戈比",
+    "number_base": "100"
+  },
+  {
+    "country": "Afghanistan",
+    "currency": "阿富汗阿富汗尼",
+    "symbol": "؋",
+    "iso_code": "AFN",
+    "fractional_unit": "普爾",
+    "number_base": "100"
+  },
+  {
+    "country": "Akrotiri and Dhekelia",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Albania",
+    "currency": "阿爾巴尼亞列克",
+    "symbol": "L",
+    "iso_code": "ALL",
+    "fractional_unit": "昆塔",
+    "number_base": "100"
+  },
+  {
+    "country": "Alderney",
+    "currency": "奧爾德尼磅",
+    "symbol": "£",
+    "iso_code": "",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Alderney",
+    "currency": "英鎊",
+    "symbol": "£",
+    "iso_code": "GBP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Alderney",
+    "currency": "根西鎊",
+    "symbol": "£",
+    "iso_code": "GGP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Algeria",
+    "currency": "阿爾及利亞第納爾",
+    "symbol": "د.ج",
+    "iso_code": "DZD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Andorra",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Angola",
+    "currency": "安哥拉匡撒",
+    "symbol": "Kz",
+    "iso_code": "AOA",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Anguilla",
+    "currency": "東加勒比元",
+    "symbol": "$",
+    "iso_code": "XCD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Antigua and Barbuda",
+    "currency": "東加勒比元",
+    "symbol": "$",
+    "iso_code": "XCD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Argentina",
+    "currency": "阿根廷比索",
+    "symbol": "$",
+    "iso_code": "ARS",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Armenia",
+    "currency": "亞美尼亞德拉姆",
+    "symbol": "֏",
+    "iso_code": "AMD",
+    "fractional_unit": "盧馬",
+    "number_base": "100"
+  },
+  {
+    "country": "Aruba",
+    "currency": "阿魯巴弗羅林",
+    "symbol": "ƒ",
+    "iso_code": "AWG",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "阿森松島",
+    "currency": "聖赫勒拿鎊",
+    "symbol": "£",
+    "iso_code": "SHP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Australia",
+    "currency": "澳元",
+    "symbol": "$",
+    "iso_code": "AUD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Austria",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Azerbaijan",
+    "currency": "阿塞拜疆馬納特",
+    "symbol": "₼",
+    "iso_code": "AZN",
+    "fractional_unit": "戈比",
+    "number_base": "100"
+  },
+  {
+    "country": "Bahamas",
+    "currency": "巴哈馬元",
+    "symbol": "$",
+    "iso_code": "BSD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Bahrain",
+    "currency": "巴林第納爾",
+    "symbol": ".د.ب",
+    "iso_code": "BHD",
+    "fractional_unit": "費爾",
+    "number_base": "1000"
+  },
+  {
+    "country": "Bangladesh",
+    "currency": "孟加拉塔卡",
+    "symbol": "৳",
+    "iso_code": "BDT",
+    "fractional_unit": "派砂",
+    "number_base": "100"
+  },
+  {
+    "country": "Barbados",
+    "currency": "巴巴多斯元",
+    "symbol": "$",
+    "iso_code": "BBD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Belarus",
+    "currency": "白俄羅斯盧布",
+    "symbol": "Br",
+    "iso_code": "BYN",
+    "fractional_unit": "戈比",
+    "number_base": "100"
+  },
+  {
+    "country": "Belgium",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Belize",
+    "currency": "貝里斯元",
+    "symbol": "$",
+    "iso_code": "BZD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Benin",
+    "currency": "非洲金融共同体法郎",
+    "symbol": "Fr",
+    "iso_code": "XOF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Bermuda",
+    "currency": "百慕達元",
+    "symbol": "$",
+    "iso_code": "BMD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Bhutan",
+    "currency": "不丹努爾特魯姆",
+    "symbol": "Nu.",
+    "iso_code": "BTN",
+    "fractional_unit": "切特魯姆",
+    "number_base": "100"
+  },
+  {
+    "country": "Bhutan",
+    "currency": "印度盧比",
+    "symbol": "₹",
+    "iso_code": "INR",
+    "fractional_unit": "派砂",
+    "number_base": "100"
+  },
+  {
+    "country": "Bolivia",
+    "currency": "玻利維亞玻利維亞諾",
+    "symbol": "Bs.",
+    "iso_code": "BOB",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Bonaire",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Bosnia and Herzegovina",
+    "currency": "波斯尼亞和黑塞哥維那可兌換馬克",
+    "symbol": "KM 或 КМ",
+    "iso_code": "BAM",
+    "fractional_unit": "芬尼",
+    "number_base": "100"
+  },
+  {
+    "country": "Botswana",
+    "currency": "博茨瓦納普拉",
+    "symbol": "P",
+    "iso_code": "BWP",
+    "fractional_unit": "特貝",
+    "number_base": "100"
+  },
+  {
+    "country": "Brazil",
+    "currency": "巴西雷亞爾",
+    "symbol": "R$",
+    "iso_code": "BRL",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "British Indian Ocean Territory",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "British Virgin Islands",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Brunei",
+    "currency": "汶萊元",
+    "symbol": "$",
+    "iso_code": "BND",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Brunei",
+    "currency": "新加坡元",
+    "symbol": "$",
+    "iso_code": "SGD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Bulgaria",
+    "currency": "保加利亞列弗",
+    "symbol": "лв.",
+    "iso_code": "BGN",
+    "fractional_unit": "斯托延基",
+    "number_base": "100"
+  },
+  {
+    "country": "Burkina Faso",
+    "currency": "非洲金融共同体法郎",
+    "symbol": "Fr",
+    "iso_code": "XOF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Burundi",
+    "currency": "布隆迪法郎",
+    "symbol": "Fr",
+    "iso_code": "BIF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Cambodia",
+    "currency": "柬埔寨瑞爾",
+    "symbol": "៛",
+    "iso_code": "KHR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Cameroon",
+    "currency": "中非法郎",
+    "symbol": "Fr",
+    "iso_code": "XAF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Canada",
+    "currency": "加拿大元",
+    "symbol": "$",
+    "iso_code": "CAD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Cape Verde",
+    "currency": "維德角埃斯庫多",
+    "symbol": "Esc 或 $",
+    "iso_code": "CVE",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Cayman Islands",
+    "currency": "開曼群島元",
+    "symbol": "$",
+    "iso_code": "KYD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Central African Republic",
+    "currency": "中非法郎",
+    "symbol": "Fr",
+    "iso_code": "XAF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Chad",
+    "currency": "中非法郎",
+    "symbol": "Fr",
+    "iso_code": "XAF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Chile",
+    "currency": "智利比索",
+    "symbol": "$",
+    "iso_code": "CLP",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Mainland China",
+    "currency": "人民幣",
+    "symbol": "¥ 或 元",
+    "iso_code": "CNY",
+    "fractional_unit": "角、分",
+    "number_base": "10、100"
+  },
+  {
+    "country": "Colombia",
+    "currency": "哥倫比亞披索",
+    "symbol": "$",
+    "iso_code": "COP",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Comoros",
+    "currency": "科摩羅法郎",
+    "symbol": "Fr",
+    "iso_code": "KMF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "剛果民主共和國",
+    "currency": "剛果法郎",
+    "symbol": "Fr",
+    "iso_code": "CDF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Congo, Republic of the",
+    "currency": "中非法郎",
+    "symbol": "Fr",
+    "iso_code": "XAF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Cook Islands",
+    "currency": "庫克群島元",
+    "symbol": "$",
+    "iso_code": "CKD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Cook Islands",
+    "currency": "新西蘭元",
+    "symbol": "$",
+    "iso_code": "NZD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Costa Rica",
+    "currency": "哥斯達黎加科朗",
+    "symbol": "₡",
+    "iso_code": "CRC",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Côte d'Ivoire",
+    "currency": "非洲金融共同体法郎",
+    "symbol": "Fr",
+    "iso_code": "XOF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Croatia",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Cuba",
+    "currency": "古巴比索",
+    "symbol": "$",
+    "iso_code": "CUP",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Cuba",
+    "currency": "比特幣",
+    "symbol": "₿",
+    "iso_code": "BTC",
+    "fractional_unit": "satoshi",
+    "number_base": "100000000"
+  },
+  {
+    "country": "Curaçao",
+    "currency": "荷屬安的列斯盾",
+    "symbol": "ƒ",
+    "iso_code": "ANG",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Cyprus",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Czech Republic",
+    "currency": "捷克克朗",
+    "symbol": "Kč",
+    "iso_code": "CZK",
+    "fractional_unit": "赫勒",
+    "number_base": "100"
+  },
+  {
+    "country": "Denmark",
+    "currency": "丹麥克朗",
+    "symbol": "kr",
+    "iso_code": "DKK",
+    "fractional_unit": "歐爾",
+    "number_base": "100"
+  },
+  {
+    "country": "Djibouti",
+    "currency": "吉布堤法郎",
+    "symbol": "Fr",
+    "iso_code": "DJF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Dominica",
+    "currency": "東加勒比元",
+    "symbol": "$",
+    "iso_code": "XCD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Dominican Republic",
+    "currency": "多明尼加比索",
+    "symbol": "$",
+    "iso_code": "DOP",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "East Timor",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "East Timor",
+    "currency": "",
+    "symbol": "",
+    "iso_code": "",
+    "fractional_unit": "分",
+    "number_base": ""
+  },
+  {
+    "country": "Ecuador",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Ecuador",
+    "currency": "",
+    "symbol": "",
+    "iso_code": "",
+    "fractional_unit": "分",
+    "number_base": ""
+  },
+  {
+    "country": "Egypt",
+    "currency": "埃及鎊",
+    "symbol": "£ 或 ج.م",
+    "iso_code": "EGP",
+    "fractional_unit": "皮亞斯特",
+    "number_base": "100"
+  },
+  {
+    "country": "El Salvador",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "El Salvador",
+    "currency": "比特幣",
+    "symbol": "₿",
+    "iso_code": "BTC",
+    "fractional_unit": "satoshi",
+    "number_base": "100000000"
+  },
+  {
+    "country": "Equatorial Guinea",
+    "currency": "中非法郎",
+    "symbol": "Fr",
+    "iso_code": "XAF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Eritrea",
+    "currency": "厄立特里亞納克法",
+    "symbol": "Nfk",
+    "iso_code": "ERN",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Estonia",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Eswatini",
+    "currency": "史瓦帝尼里蘭吉尼",
+    "symbol": "L",
+    "iso_code": "SZL",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Eswatini",
+    "currency": "南非蘭特",
+    "symbol": "R",
+    "iso_code": "ZAR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Ethiopia",
+    "currency": "衣索比亞比爾",
+    "symbol": "Br",
+    "iso_code": "ETB",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Falkland Islands",
+    "currency": "福克蘭群島鎊",
+    "symbol": "£",
+    "iso_code": "FKP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Faroe Islands",
+    "currency": "丹麥克朗",
+    "symbol": "kr",
+    "iso_code": "DKK",
+    "fractional_unit": "歐爾",
+    "number_base": "100"
+  },
+  {
+    "country": "Faroe Islands",
+    "currency": "法羅群島克朗",
+    "symbol": "kr",
+    "iso_code": "FOK",
+    "fractional_unit": "歐爾",
+    "number_base": "100"
+  },
+  {
+    "country": "Fiji",
+    "currency": "斐濟元",
+    "symbol": "$",
+    "iso_code": "FJD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Finland",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "France",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "French Polynesia",
+    "currency": "太平洋法郎",
+    "symbol": "₣",
+    "iso_code": "XPF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Gabon",
+    "currency": "非洲金融共同體法郎",
+    "symbol": "Fr",
+    "iso_code": "XAF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Gambia|name=岡比亞",
+    "currency": "甘比亞達拉西",
+    "symbol": "D",
+    "iso_code": "GMD",
+    "fractional_unit": "布圖",
+    "number_base": "100"
+  },
+  {
+    "country": "Georgia",
+    "currency": "格鲁吉亚拉里",
+    "symbol": "₾",
+    "iso_code": "GEL",
+    "fractional_unit": "特瑞",
+    "number_base": "100"
+  },
+  {
+    "country": "Germany",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Ghana",
+    "currency": "迦納塞地",
+    "symbol": "₵",
+    "iso_code": "GHS",
+    "fractional_unit": "比塞瓦",
+    "number_base": "100"
+  },
+  {
+    "country": "Gibraltar",
+    "currency": "直布羅陀鎊",
+    "symbol": "£",
+    "iso_code": "GIP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Greece",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Grenada",
+    "currency": "東加勒比元",
+    "symbol": "$",
+    "iso_code": "XCD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Guatemala",
+    "currency": "瓜地馬拉格查爾",
+    "symbol": "Q",
+    "iso_code": "GTQ",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Guernsey",
+    "currency": "根西鎊",
+    "symbol": "£",
+    "iso_code": "GGP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Guernsey",
+    "currency": "英镑",
+    "symbol": "£",
+    "iso_code": "GBP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Guinea",
+    "currency": "幾內亞法郎",
+    "symbol": "Fr",
+    "iso_code": "GNF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Guinea-Bissau",
+    "currency": "非洲金融共同體法郎",
+    "symbol": "Fr",
+    "iso_code": "XOF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Guyana",
+    "currency": "圭亞那元",
+    "symbol": "$",
+    "iso_code": "GYD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Haiti",
+    "currency": "海地古德",
+    "symbol": "G",
+    "iso_code": "HTG",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Honduras",
+    "currency": "洪都拉斯倫皮拉",
+    "symbol": "L",
+    "iso_code": "HNL",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "",
+    "currency": "港元",
+    "symbol": "$",
+    "iso_code": "HKD",
+    "fractional_unit": "角、分",
+    "number_base": "10, 100"
+  },
+  {
+    "country": "Hungary",
+    "currency": "匈牙利福林",
+    "symbol": "Ft",
+    "iso_code": "HUF",
+    "fractional_unit": "菲勒",
+    "number_base": "100"
+  },
+  {
+    "country": "Iceland",
+    "currency": "冰島克朗",
+    "symbol": "kr",
+    "iso_code": "ISK",
+    "fractional_unit": "冰島分",
+    "number_base": "100"
+  },
+  {
+    "country": "India",
+    "currency": "印度盧比",
+    "symbol": "₹",
+    "iso_code": "INR",
+    "fractional_unit": "派砂",
+    "number_base": "100"
+  },
+  {
+    "country": "Indonesia",
+    "currency": "印度尼西亞盧比",
+    "symbol": "Rp",
+    "iso_code": "IDR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Iran",
+    "currency": "伊朗里亞爾",
+    "symbol": "﷼",
+    "iso_code": "IRR",
+    "fractional_unit": "第納爾",
+    "number_base": "100"
+  },
+  {
+    "country": "Iraq",
+    "currency": "伊拉克第納爾",
+    "symbol": "ع.د",
+    "iso_code": "IQD",
+    "fractional_unit": "費爾",
+    "number_base": "1000"
+  },
+  {
+    "country": "Ireland",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Isle of Man",
+    "currency": "曼島鎊",
+    "symbol": "£",
+    "iso_code": "IMP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Isle of Man",
+    "currency": "英镑",
+    "symbol": "£",
+    "iso_code": "GBP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Israel",
+    "currency": "以色列新謝克爾",
+    "symbol": "₪",
+    "iso_code": "ILS",
+    "fractional_unit": "阿哥拉",
+    "number_base": "100"
+  },
+  {
+    "country": "Italy",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Jamaica",
+    "currency": "牙買加元",
+    "symbol": "$",
+    "iso_code": "JMD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Japan",
+    "currency": "日元",
+    "symbol": "¥ 或 円",
+    "iso_code": "JPY",
+    "fractional_unit": "錢、厘",
+    "number_base": "100、1000"
+  },
+  {
+    "country": "Jersey",
+    "currency": "澤西鎊",
+    "symbol": "£",
+    "iso_code": "JEP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Jersey",
+    "currency": "英镑",
+    "symbol": "£",
+    "iso_code": "GBP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Jordan",
+    "currency": "約旦第納爾",
+    "symbol": "د.ا",
+    "iso_code": "JOD",
+    "fractional_unit": "皮亚斯特",
+    "number_base": "100"
+  },
+  {
+    "country": "Kazakhstan",
+    "currency": "哈薩克堅戈",
+    "symbol": "₸",
+    "iso_code": "KZT",
+    "fractional_unit": "泰因",
+    "number_base": "100"
+  },
+  {
+    "country": "Kenya",
+    "currency": "肯亞先令",
+    "symbol": "Sh",
+    "iso_code": "KES",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Kiribati",
+    "currency": "基里巴斯元",
+    "symbol": "$",
+    "iso_code": "KID",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Kiribati",
+    "currency": "澳元",
+    "symbol": "$",
+    "iso_code": "AUD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "North Korea|name=北韓",
+    "currency": "朝鮮圓",
+    "symbol": "₩",
+    "iso_code": "KPW",
+    "fractional_unit": "錢",
+    "number_base": "100"
+  },
+  {
+    "country": "South Korea|name=南韓",
+    "currency": "韓圓",
+    "symbol": "₩",
+    "iso_code": "KRW",
+    "fractional_unit": "錢",
+    "number_base": "100"
+  },
+  {
+    "country": "Kosovo",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Kuwait",
+    "currency": "科威特第納爾",
+    "symbol": "د.ك",
+    "iso_code": "KWD",
+    "fractional_unit": "費爾",
+    "number_base": "1000"
+  },
+  {
+    "country": "Kyrgyzstan",
+    "currency": "吉尔吉斯斯坦索姆",
+    "symbol": "с",
+    "iso_code": "KGS",
+    "fractional_unit": "提因/泰因",
+    "number_base": "100"
+  },
+  {
+    "country": "Laos",
+    "currency": "寮國基普",
+    "symbol": "₭",
+    "iso_code": "LAK",
+    "fractional_unit": "阿特",
+    "number_base": "100"
+  },
+  {
+    "country": "Latvia",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Lebanon",
+    "currency": "黎巴嫩鎊",
+    "symbol": "ل.ل",
+    "iso_code": "LBP",
+    "fractional_unit": "派砂",
+    "number_base": "100"
+  },
+  {
+    "country": "Lesotho",
+    "currency": "萊索托洛蒂",
+    "symbol": "L",
+    "iso_code": "LSL",
+    "fractional_unit": "洛蒂",
+    "number_base": "100"
+  },
+  {
+    "country": "Lesotho",
+    "currency": "南非蘭特",
+    "symbol": "R",
+    "iso_code": "ZAR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Liberia",
+    "currency": "賴比瑞亞元",
+    "symbol": "$",
+    "iso_code": "LRD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Libya",
+    "currency": "利比亞第納爾",
+    "symbol": "ل.د",
+    "iso_code": "LYD",
+    "fractional_unit": "迪拉姆",
+    "number_base": "1000"
+  },
+  {
+    "country": "Liechtenstein",
+    "currency": "瑞士法郎",
+    "symbol": "Fr.",
+    "iso_code": "CHF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Lithuania",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Luxembourg",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "MAC",
+    "currency": "澳門元",
+    "symbol": "ptc",
+    "iso_code": "MOP",
+    "fractional_unit": "毫、仙",
+    "number_base": "10、100"
+  },
+  {
+    "country": "MAC",
+    "currency": "港幣",
+    "symbol": "$",
+    "iso_code": "HKD",
+    "fractional_unit": "毫、分",
+    "number_base": "10、100"
+  },
+  {
+    "country": "Madagascar",
+    "currency": "馬達加斯加阿里亞里",
+    "symbol": "Ar",
+    "iso_code": "MGA",
+    "fractional_unit": "伊蘭比蘭賈",
+    "number_base": "5"
+  },
+  {
+    "country": "Malawi",
+    "currency": "馬拉威克瓦查",
+    "symbol": "MK",
+    "iso_code": "MWK",
+    "fractional_unit": "坦巴拉",
+    "number_base": "100"
+  },
+  {
+    "country": "Malaysia",
+    "currency": "馬來西亞令吉",
+    "symbol": "RM",
+    "iso_code": "MYR",
+    "fractional_unit": "仙",
+    "number_base": "100"
+  },
+  {
+    "country": "Maldives",
+    "currency": "馬爾代夫拉菲亞",
+    "symbol": ".ރ",
+    "iso_code": "MVR",
+    "fractional_unit": "拉列",
+    "number_base": "100"
+  },
+  {
+    "country": "Mali",
+    "currency": "非洲金融共同體法郎",
+    "symbol": "Fr",
+    "iso_code": "XOF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Malta",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Marshall Islands",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Mauritania",
+    "currency": "毛里塔尼亞烏吉亞",
+    "symbol": "UM",
+    "iso_code": "MRU",
+    "fractional_unit": "烏吉亞",
+    "number_base": "5"
+  },
+  {
+    "country": "Mauritius",
+    "currency": "毛里求斯盧比",
+    "symbol": "₨",
+    "iso_code": "MUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Mexico",
+    "currency": "墨西哥比索",
+    "symbol": "$",
+    "iso_code": "MXN",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Federated States of Micronesia|name=密克羅尼西亞聯邦",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Moldova",
+    "currency": "摩爾多瓦列伊",
+    "symbol": "L",
+    "iso_code": "MDL",
+    "fractional_unit": "巴尼",
+    "number_base": "100"
+  },
+  {
+    "country": "Monaco",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Mongolia",
+    "currency": "蒙古图格里克",
+    "symbol": "₮",
+    "iso_code": "MNT",
+    "fractional_unit": "蒙戈",
+    "number_base": "100"
+  },
+  {
+    "country": "Montenegro",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Montserrat",
+    "currency": "東加勒比元",
+    "symbol": "$",
+    "iso_code": "XCD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Morocco",
+    "currency": "摩洛哥迪爾汗",
+    "symbol": "د.م.",
+    "iso_code": "MAD",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Mozambique",
+    "currency": "莫桑比克梅蒂卡爾",
+    "symbol": "MT",
+    "iso_code": "MZN",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Myanmar",
+    "currency": "緬元",
+    "symbol": "Ks",
+    "iso_code": "MMK",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Namibia",
+    "currency": "納米比亞元",
+    "symbol": "$",
+    "iso_code": "NAD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Namibia",
+    "currency": "南非蘭特",
+    "symbol": "R",
+    "iso_code": "ZAR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Nauru",
+    "currency": "澳元",
+    "symbol": "$",
+    "iso_code": "AUD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Nepal",
+    "currency": "尼泊爾盧比",
+    "symbol": "रू",
+    "iso_code": "NPR",
+    "fractional_unit": "派砂",
+    "number_base": "100"
+  },
+  {
+    "country": "Netherlands",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "New Caledonia",
+    "currency": "太平洋法郎",
+    "symbol": "₣",
+    "iso_code": "XPF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "New Zealand",
+    "currency": "新西蘭元",
+    "symbol": "$",
+    "iso_code": "NZD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Nicaragua",
+    "currency": "尼加拉瓜科多巴",
+    "symbol": "C$",
+    "iso_code": "NIO",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Niger",
+    "currency": "非洲金融共同體法郎",
+    "symbol": "Fr",
+    "iso_code": "XOF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Nigeria",
+    "currency": "奈及利亞奈拉",
+    "symbol": "₦",
+    "iso_code": "NGN",
+    "fractional_unit": "考包",
+    "number_base": "100"
+  },
+  {
+    "country": "Niue",
+    "currency": "新西蘭元",
+    "symbol": "$",
+    "iso_code": "NZD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Niue",
+    "currency": "紐埃元",
+    "symbol": "$",
+    "iso_code": "",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "North Macedonia",
+    "currency": "北馬其頓代納爾",
+    "symbol": "ден",
+    "iso_code": "MKD",
+    "fractional_unit": "德尼",
+    "number_base": "100"
+  },
+  {
+    "country": "Northern Cyprus",
+    "currency": "土耳其里拉",
+    "symbol": "₺",
+    "iso_code": "TRY",
+    "fractional_unit": "新庫魯",
+    "number_base": "100"
+  },
+  {
+    "country": "Norway",
+    "currency": "挪威克朗",
+    "symbol": "kr",
+    "iso_code": "NOK",
+    "fractional_unit": "歐爾",
+    "number_base": "100"
+  },
+  {
+    "country": "Oman",
+    "currency": "阿曼里亞爾",
+    "symbol": "ر.ع.",
+    "iso_code": "OMR",
+    "fractional_unit": "貝沙",
+    "number_base": "1000"
+  },
+  {
+    "country": "Pakistan",
+    "currency": "巴基斯坦盧比",
+    "symbol": "₨",
+    "iso_code": "PKR",
+    "fractional_unit": "派砂",
+    "number_base": "100"
+  },
+  {
+    "country": "Palau",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "State of Palestine|name=巴勒斯坦",
+    "currency": "以色列新謝克爾",
+    "symbol": "₪",
+    "iso_code": "ILS",
+    "fractional_unit": "阿高洛",
+    "number_base": "100"
+  },
+  {
+    "country": "State of Palestine|name=巴勒斯坦",
+    "currency": "約旦第納爾",
+    "symbol": "د.ا",
+    "iso_code": "JOD",
+    "fractional_unit": "皮阿斯特",
+    "number_base": "100"
+  },
+  {
+    "country": "Panama",
+    "currency": "巴拿馬巴波亞",
+    "symbol": "B/.",
+    "iso_code": "PAB",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Panama",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Papua New Guinea",
+    "currency": "巴布亞紐幾內亞基那",
+    "symbol": "K",
+    "iso_code": "PGK",
+    "fractional_unit": "托伊",
+    "number_base": "100"
+  },
+  {
+    "country": "Paraguay",
+    "currency": "巴拉圭瓜拉尼",
+    "symbol": "₲",
+    "iso_code": "PYG",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Peru",
+    "currency": "秘魯新索爾",
+    "symbol": "S/.",
+    "iso_code": "PEN",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Philippines",
+    "currency": "菲律賓披索",
+    "symbol": "₱",
+    "iso_code": "PHP",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Pitcairn Islands",
+    "currency": "新西蘭元",
+    "symbol": "$",
+    "iso_code": "NZD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Pitcairn Islands",
+    "currency": "皮特凱恩群島元",
+    "symbol": "$",
+    "iso_code": "PND",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Poland",
+    "currency": "波蘭茲羅提",
+    "symbol": "zł",
+    "iso_code": "PLN",
+    "fractional_unit": "格羅茲",
+    "number_base": "100"
+  },
+  {
+    "country": "Portugal",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Qatar",
+    "currency": "卡達里亞爾",
+    "symbol": "ر.ق",
+    "iso_code": "QAR",
+    "fractional_unit": "迪拉姆",
+    "number_base": "100"
+  },
+  {
+    "country": "Romania",
+    "currency": "羅馬尼亞列伊",
+    "symbol": "lei",
+    "iso_code": "RON",
+    "fractional_unit": "新巴尼",
+    "number_base": "100"
+  },
+  {
+    "country": "Russia",
+    "currency": "俄羅斯盧布",
+    "symbol": "₽",
+    "iso_code": "RUB",
+    "fractional_unit": "戈比",
+    "number_base": "100"
+  },
+  {
+    "country": "Rwanda",
+    "currency": "卢旺达法郎",
+    "symbol": "Fr",
+    "iso_code": "RWF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Saba",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "阿拉伯撒哈拉民主共和国",
+    "currency": "阿爾及利亞第納爾",
+    "symbol": "د.ج",
+    "iso_code": "DZD",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "阿拉伯撒哈拉民主共和国",
+    "currency": "毛里塔尼亞烏吉亞",
+    "symbol": "UM",
+    "iso_code": "MRU",
+    "fractional_unit": "烏吉亞",
+    "number_base": "5"
+  },
+  {
+    "country": "阿拉伯撒哈拉民主共和国",
+    "currency": "摩洛哥迪拉姆",
+    "symbol": "د. م.",
+    "iso_code": "MAD",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "阿拉伯撒哈拉民主共和国",
+    "currency": "撒拉威比塞塔",
+    "symbol": "₧ 或 Ptas",
+    "iso_code": "",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Saint Helena",
+    "currency": "聖赫勒拿鎊",
+    "symbol": "£",
+    "iso_code": "SHP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "Saint Kitts and Nevis",
+    "currency": "東加勒比元",
+    "symbol": "$",
+    "iso_code": "XCD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Saint Lucia",
+    "currency": "東加勒比元",
+    "symbol": "$",
+    "iso_code": "XCD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Saint Vincent and the Grenadines",
+    "currency": "東加勒比元",
+    "symbol": "$",
+    "iso_code": "XCD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Samoa",
+    "currency": "薩摩亞塔拉",
+    "symbol": "T",
+    "iso_code": "WST",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "San Marino",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "São Tomé and Príncipe",
+    "currency": "聖多美和普林西比多布拉",
+    "symbol": "Db",
+    "iso_code": "STN",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Saudi Arabia",
+    "currency": "沙特里亞爾",
+    "symbol": "20x20px",
+    "iso_code": "SAR",
+    "fractional_unit": "哈拉拉",
+    "number_base": "100"
+  },
+  {
+    "country": "Senegal",
+    "currency": "非洲金融共同體法郎",
+    "symbol": "Fr",
+    "iso_code": "XOF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Serbia",
+    "currency": "塞爾維亞第納爾",
+    "symbol": "дин. 或 din.",
+    "iso_code": "RSD",
+    "fractional_unit": "帕拉",
+    "number_base": "100"
+  },
+  {
+    "country": "Seychelles",
+    "currency": "塞席爾盧比",
+    "symbol": "₨",
+    "iso_code": "SCR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Sierra Leone",
+    "currency": "塞拉利昂利昂",
+    "symbol": "Le",
+    "iso_code": "SLL",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Singapore",
+    "currency": "新加坡元",
+    "symbol": "$",
+    "iso_code": "SGD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Singapore",
+    "currency": "汶萊元",
+    "symbol": "$",
+    "iso_code": "BND",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Sint Eustatius",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Sint Maarten",
+    "currency": "荷屬安的列斯盾",
+    "symbol": "ƒ",
+    "iso_code": "ANG",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Slovakia",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Slovenia",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Solomon Islands",
+    "currency": "所羅門群島元",
+    "symbol": "$",
+    "iso_code": "SBD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Somalia",
+    "currency": "索馬利亞先令",
+    "symbol": "Sh",
+    "iso_code": "SOS",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Somaliland",
+    "currency": "索馬里蘭先令",
+    "symbol": "Sl",
+    "iso_code": "SLS",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "South Africa",
+    "currency": "南非蘭特",
+    "symbol": "R",
+    "iso_code": "ZAR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "South Ossetia",
+    "currency": "俄罗斯卢布",
+    "symbol": "₽",
+    "iso_code": "RUB",
+    "fractional_unit": "戈比",
+    "number_base": "100"
+  },
+  {
+    "country": "Spain",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "South Sudan",
+    "currency": "南蘇丹鎊",
+    "symbol": "£",
+    "iso_code": "SSP",
+    "fractional_unit": "皮阿斯特",
+    "number_base": "100"
+  },
+  {
+    "country": "Sri Lanka",
+    "currency": "斯里蘭卡盧比",
+    "symbol": "Rs、රු 或 ரூ",
+    "iso_code": "LKR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Sudan",
+    "currency": "蘇丹鎊",
+    "symbol": "",
+    "iso_code": "SDG",
+    "fractional_unit": "皮阿斯特",
+    "number_base": "100"
+  },
+  {
+    "country": "Suriname",
+    "currency": "蘇里南元",
+    "symbol": "$",
+    "iso_code": "SRD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Sweden",
+    "currency": "瑞典克朗",
+    "symbol": "kr",
+    "iso_code": "SEK",
+    "fractional_unit": "歐爾",
+    "number_base": "100"
+  },
+  {
+    "country": "Switzerland",
+    "currency": "瑞士法郎",
+    "symbol": "Fr.",
+    "iso_code": "CHF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Syria",
+    "currency": "敘利亞鎊",
+    "symbol": "£ 或 ل.س",
+    "iso_code": "SYP",
+    "fractional_unit": "派砂",
+    "number_base": "100"
+  },
+  {
+    "country": "Taiwan",
+    "currency": "新台幣",
+    "symbol": "NTD、NT$",
+    "iso_code": "TWD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Tajikistan",
+    "currency": "塔吉克斯坦索莫尼",
+    "symbol": "ЅМ",
+    "iso_code": "TJS",
+    "fractional_unit": "迪拉姆",
+    "number_base": "100"
+  },
+  {
+    "country": "Tanzania",
+    "currency": "坦桑尼亞先令",
+    "symbol": "Sh",
+    "iso_code": "TZS",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Thailand",
+    "currency": "泰銖",
+    "symbol": "฿",
+    "iso_code": "THB",
+    "fractional_unit": "撒丹",
+    "number_base": "100"
+  },
+  {
+    "country": "Togo",
+    "currency": "非洲金融共同體法郎",
+    "symbol": "Fr",
+    "iso_code": "XOF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Tonga",
+    "currency": "東加潘加",
+    "symbol": "T$",
+    "iso_code": "TOP",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Transnistria",
+    "currency": "德涅斯特河沿岸盧布",
+    "symbol": "р.",
+    "iso_code": "PRB",
+    "fractional_unit": "戈比",
+    "number_base": "100"
+  },
+  {
+    "country": "Trinidad and Tobago",
+    "currency": "特立尼達和多巴哥元",
+    "symbol": "$",
+    "iso_code": "TTD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Tunisia",
+    "currency": "突尼西亞第納爾",
+    "symbol": "د.ت",
+    "iso_code": "TND",
+    "fractional_unit": "米利姆",
+    "number_base": "1000"
+  },
+  {
+    "country": "Turkey",
+    "currency": "土耳其里拉",
+    "symbol": "₺",
+    "iso_code": "TRY",
+    "fractional_unit": "新庫魯",
+    "number_base": "100"
+  },
+  {
+    "country": "Turkmenistan",
+    "currency": "土庫曼斯坦馬納特",
+    "symbol": "m",
+    "iso_code": "TMT",
+    "fractional_unit": "堅戈",
+    "number_base": "100"
+  },
+  {
+    "country": "Turks and Caicos Islands",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Tuvalu",
+    "currency": "圖瓦盧元",
+    "symbol": "$",
+    "iso_code": "TVD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Tuvalu",
+    "currency": "澳元",
+    "symbol": "$",
+    "iso_code": "AUD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Uganda",
+    "currency": "烏干達先令",
+    "symbol": "Sh",
+    "iso_code": "UGX",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Ukraine",
+    "currency": "乌克兰格里夫纳",
+    "symbol": "₴",
+    "iso_code": "UAH",
+    "fractional_unit": "戈比",
+    "number_base": "100"
+  },
+  {
+    "country": "Ukraine",
+    "currency": "俄羅斯盧布",
+    "symbol": "₽",
+    "iso_code": "RUB",
+    "fractional_unit": "戈比",
+    "number_base": "100"
+  },
+  {
+    "country": "United Arab Emirates",
+    "currency": "阿联酋迪拉姆",
+    "symbol": "د.إ",
+    "iso_code": "AED",
+    "fractional_unit": "費爾",
+    "number_base": "100"
+  },
+  {
+    "country": "United Kingdom",
+    "currency": "英镑",
+    "symbol": "£",
+    "iso_code": "GBP",
+    "fractional_unit": "便士",
+    "number_base": "100"
+  },
+  {
+    "country": "United States",
+    "currency": "美元",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Uruguay",
+    "currency": "烏拉圭比索",
+    "symbol": "$",
+    "iso_code": "UYU",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Uzbekistan",
+    "currency": "烏茲別克斯坦索姆",
+    "symbol": "so'm 或 сўм",
+    "iso_code": "UZS",
+    "fractional_unit": "泰因",
+    "number_base": "100"
+  },
+  {
+    "country": "Vanuatu",
+    "currency": "瓦努阿圖瓦圖",
+    "symbol": "Vt",
+    "iso_code": "VUV",
+    "fractional_unit": "",
+    "number_base": ""
+  },
+  {
+    "country": "Vatican City",
+    "currency": "歐元",
+    "symbol": "€",
+    "iso_code": "EUR",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Venezuela",
+    "currency": "委內瑞拉玻利瓦爾",
+    "symbol": "Bs.S. 或 Bs.",
+    "iso_code": "VES",
+    "fractional_unit": "分",
+    "number_base": "100"
+  },
+  {
+    "country": "Vietnam",
+    "currency": "越南盾",
+    "symbol": "₫",
+    "iso_code": "VND",
+    "fractional_unit": "毫",
+    "number_base": "10"
+  },
+  {
+    "country": "Wallis and Futuna",
+    "currency": "太平洋法郎",
+    "symbol": "₣",
+    "iso_code": "XPF",
+    "fractional_unit": "生丁",
+    "number_base": "100"
+  },
+  {
+    "country": "Yemen",
+    "currency": "葉門里亞爾",
+    "symbol": "ر.ي",
+    "iso_code": "YER",
+    "fractional_unit": "費爾",
+    "number_base": "100"
+  },
+  {
+    "country": "Zambia",
+    "currency": "尚比亞克瓦查",
+    "symbol": "ZK",
+    "iso_code": "ZMW",
+    "fractional_unit": "恩韋",
+    "number_base": "100"
+  },
+  {
+    "country": "Zimbabwe",
+    "currency": "美元（事实上）",
+    "symbol": "$",
+    "iso_code": "USD",
+    "fractional_unit": "分",
+    "number_base": "100"
+  }
+]
