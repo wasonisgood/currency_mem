@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrencyLens - 全球貨幣百科與學習系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s;
+        }
+        .glass-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        .glass-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        .glass-btn.active {
+            background: #3b82f6;
+            border-color: #60a5fa;
+            color: white;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .quiz-option {
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quiz-option.correct {
+            background: rgba(34, 197, 94, 0.2) !important;
+            border-color: #22c55e !important;
+        }
+        .quiz-option.wrong {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        
+        <!-- Navigation -->
+        <nav class="flex flex-row justify-between items-center mb-6 md:mb-8 gap-2 md:gap-4 glass-card p-3 md:p-4 rounded-xl md:rounded-2xl sticky top-2 md:top-4 z-50 shadow-2xl backdrop-blur-md">
+            <div class="flex items-center gap-2 md:gap-3 shrink-0">
+                <div class="bg-blue-600 p-1.5 md:p-2 rounded-lg">
+                    <i data-lucide="coins" class="w-5 h-5 md:w-6 md:h-6 text-white"></i>
+                </div>
+                <span class="text-lg md:text-2xl font-bold tracking-tight">Currency<span class="text-blue-400">Lens</span></span>
+            </div>
+            
+            <div class="flex p-1 bg-slate-800/50 rounded-xl gap-1 shrink-0">
+                <button onclick="switchMode('dashboard')" id="btn-dashboard" class="px-3 md:px-6 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-semibold transition-all glass-btn active">
+                    <i data-lucide="layout-grid" class="inline w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2"></i><span class="hidden sm:inline">瀏覽</span>列表
+                </button>
+                <button onclick="switchMode('quiz')" id="btn-quiz" class="px-3 md:px-6 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-semibold transition-all glass-btn">
+                    <i data-lucide="graduation-cap" class="inline w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2"></i><span class="hidden sm:inline">學習</span>測驗
+                </button>
+            </div>
+        </nav>
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view" class="animate-fade-in">
+            <!-- Search -->
+            <div class="mb-8">
+                <div class="relative glass-card rounded-2xl p-2 transition-all focus-within:ring-2 ring-blue-500/50">
+                    <div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
+                    </div>
+                    <input type="text" id="searchInput" 
+                        class="block w-full pl-14 pr-4 py-4 bg-transparent border-none focus:ring-0 text-xl placeholder-slate-500 text-white outline-none"
+                        placeholder="搜尋國家、ISO 代碼、或輔助單位...">
+                </div>
+                <div class="mt-4 flex justify-between items-center px-2">
+                    <span id="stats" class="text-sm text-slate-400">載入中...</span>
+                    <span class="text-xs text-slate-600 border border-slate-700 px-2 py-1 rounded">資料來源：維基百科</span>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Cards injected here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-20">
+                <div class="bg-slate-800/50 rounded-full w-20 h-20 mx-auto flex items-center justify-center mb-4">
+                    <i data-lucide="search-x" class="w-10 h-10 text-slate-500"></i>
+                </div>
+                <p class="text-xl text-slate-400">找不到符合的資料</p>
+            </div>
+        </div>
+
+        <!-- QUIZ VIEW -->
+        <div id="quiz-view" class="hidden animate-fade-in">
+            <div class="max-w-2xl mx-auto">
+                <div class="glass-card rounded-3xl p-8 mb-6 border-t-4 border-blue-500 relative overflow-hidden">
+                    <!-- Progress Bar -->
+                    <div class="absolute top-0 left-0 h-1 bg-blue-500 transition-all duration-500" id="quiz-progress" style="width: 0%"></div>
+                    
+                    <div class="flex justify-between items-center mb-8">
+                        <span class="text-slate-400 font-mono text-sm">QUESTION <span id="q-number">1</span></span>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="trophy" class="w-4 h-4 text-yellow-500"></i>
+                            <span class="font-bold text-yellow-500" id="score-display">0</span>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-10">
+                        <h2 class="text-sm text-blue-400 font-bold tracking-wider uppercase mb-3" id="q-category">ISO 代碼記憶</h2>
+                        <p class="text-3xl md:text-4xl font-extrabold text-white mb-6 leading-tight" id="q-text">
+                            ...
+                        </p>
+                        <div class="inline-block px-4 py-2 bg-slate-800/50 rounded-xl text-slate-300 text-lg font-mono border border-slate-700/50" id="q-hint">
+                            ?
+                        </div>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="options-grid">
+                        <!-- Options injected here -->
+                    </div>
+
+                    <!-- Next Button -->
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden w-full mt-6 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-900/20 transition-all">
+                        下一題 <i data-lucide="arrow-right" class="inline w-4 h-4 ml-2"></i>
+                    </button>
+                    
+                    <!-- Feedback -->
+                    <div id="feedback-msg" class="hidden mt-4 text-center font-bold text-lg"></div>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-slate-500 text-sm">
+                        <i data-lucide="info" class="inline w-3 h-3 mr-1"></i>
+                        透過測驗加強對「ISO 代碼」與「輔助進位制度」的記憶
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const currencyData = [{"country": "Abkhazia", "currency": "俄罗斯卢布", "symbol": "₽", "iso_code": "RUB", "fractional_unit": "戈比", "number_base": "100"}, {"country": "Afghanistan", "currency": "阿富汗阿富汗尼", "symbol": "؋", "iso_code": "AFN", "fractional_unit": "普爾", "number_base": "100"}, {"country": "Akrotiri and Dhekelia", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Albania", "currency": "阿爾巴尼亞列克", "symbol": "L", "iso_code": "ALL", "fractional_unit": "昆塔", "number_base": "100"}, {"country": "Alderney", "currency": "英鎊", "symbol": "£", "iso_code": "GBP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Alderney", "currency": "根西鎊", "symbol": "£", "iso_code": "GGP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Algeria", "currency": "阿爾及利亞第納爾", "symbol": "د.ج", "iso_code": "DZD", "fractional_unit": "分", "number_base": "100"}, {"country": "Andorra", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Angola", "currency": "安哥拉匡撒", "symbol": "Kz", "iso_code": "AOA", "fractional_unit": "分", "number_base": "100"}, {"country": "Anguilla", "currency": "東加勒比元", "symbol": "$", "iso_code": "XCD", "fractional_unit": "分", "number_base": "100"}, {"country": "Antigua and Barbuda", "currency": "東加勒比元", "symbol": "$", "iso_code": "XCD", "fractional_unit": "分", "number_base": "100"}, {"country": "Argentina", "currency": "阿根廷比索", "symbol": "$", "iso_code": "ARS", "fractional_unit": "分", "number_base": "100"}, {"country": "Armenia", "currency": "亞美尼亞德拉姆", "symbol": "֏", "iso_code": "AMD", "fractional_unit": "盧馬", "number_base": "100"}, {"country": "Aruba", "currency": "阿魯巴弗羅林", "symbol": "ƒ", "iso_code": "AWG", "fractional_unit": "分", "number_base": "100"}, {"country": "阿森松島", "currency": "聖赫勒拿鎊", "symbol": "£", "iso_code": "SHP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Australia", "currency": "澳元", "symbol": "$", "iso_code": "AUD", "fractional_unit": "分", "number_base": "100"}, {"country": "Austria", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Azerbaijan", "currency": "阿塞拜疆馬納特", "symbol": "₼", "iso_code": "AZN", "fractional_unit": "戈比", "number_base": "100"}, {"country": "Bahamas", "currency": "巴哈馬元", "symbol": "$", "iso_code": "BSD", "fractional_unit": "分", "number_base": "100"}, {"country": "Bahrain", "currency": "巴林第納爾", "symbol": ".د.ب", "iso_code": "BHD", "fractional_unit": "費爾", "number_base": "1000"}, {"country": "Bangladesh", "currency": "孟加拉塔卡", "symbol": "৳", "iso_code": "BDT", "fractional_unit": "派砂", "number_base": "100"}, {"country": "Barbados", "currency": "巴巴多斯元", "symbol": "$", "iso_code": "BBD", "fractional_unit": "分", "number_base": "100"}, {"country": "Belarus", "currency": "白俄羅斯盧布", "symbol": "Br", "iso_code": "BYN", "fractional_unit": "戈比", "number_base": "100"}, {"country": "Belgium", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Belize", "currency": "貝里斯元", "symbol": "$", "iso_code": "BZD", "fractional_unit": "分", "number_base": "100"}, {"country": "Benin", "currency": "非洲金融共同体法郎", "symbol": "Fr", "iso_code": "XOF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Bermuda", "currency": "百慕達元", "symbol": "$", "iso_code": "BMD", "fractional_unit": "分", "number_base": "100"}, {"country": "Bhutan", "currency": "不丹努爾特魯姆", "symbol": "Nu.", "iso_code": "BTN", "fractional_unit": "切特魯姆", "number_base": "100"}, {"country": "Bhutan", "currency": "印度盧比", "symbol": "₹", "iso_code": "INR", "fractional_unit": "派砂", "number_base": "100"}, {"country": "Bolivia", "currency": "玻利維亞玻利維亞諾", "symbol": "Bs.", "iso_code": "BOB", "fractional_unit": "分", "number_base": "100"}, {"country": "Bonaire", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Bosnia and Herzegovina", "currency": "波斯尼亞和黑塞哥維那可兌換馬克", "symbol": "KM 或 КМ", "iso_code": "BAM", "fractional_unit": "芬尼", "number_base": "100"}, {"country": "Botswana", "currency": "博茨瓦納普拉", "symbol": "P", "iso_code": "BWP", "fractional_unit": "特貝", "number_base": "100"}, {"country": "Brazil", "currency": "巴西雷亞爾", "symbol": "R$", "iso_code": "BRL", "fractional_unit": "分", "number_base": "100"}, {"country": "British Indian Ocean Territory", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "British Virgin Islands", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Brunei", "currency": "汶萊元", "symbol": "$", "iso_code": "BND", "fractional_unit": "分", "number_base": "100"}, {"country": "Brunei", "currency": "新加坡元", "symbol": "$", "iso_code": "SGD", "fractional_unit": "分", "number_base": "100"}, {"country": "Bulgaria", "currency": "保加利亞列弗", "symbol": "лв.", "iso_code": "BGN", "fractional_unit": "斯托延基", "number_base": "100"}, {"country": "Burkina Faso", "currency": "非洲金融共同体法郎", "symbol": "Fr", "iso_code": "XOF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Burundi", "currency": "布隆迪法郎", "symbol": "Fr", "iso_code": "BIF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Cambodia", "currency": "柬埔寨瑞爾", "symbol": "៛", "iso_code": "KHR", "fractional_unit": "分", "number_base": "100"}, {"country": "Cameroon", "currency": "中非法郎", "symbol": "Fr", "iso_code": "XAF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Canada", "currency": "加拿大元", "symbol": "$", "iso_code": "CAD", "fractional_unit": "分", "number_base": "100"}, {"country": "Cape Verde", "currency": "維德角埃斯庫多", "symbol": "Esc 或 $", "iso_code": "CVE", "fractional_unit": "分", "number_base": "100"}, {"country": "Cayman Islands", "currency": "開曼群島元", "symbol": "$", "iso_code": "KYD", "fractional_unit": "分", "number_base": "100"}, {"country": "Central African Republic", "currency": "中非法郎", "symbol": "Fr", "iso_code": "XAF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Chad", "currency": "中非法郎", "symbol": "Fr", "iso_code": "XAF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Chile", "currency": "智利比索", "symbol": "$", "iso_code": "CLP", "fractional_unit": "分", "number_base": "100"}, {"country": "Mainland China", "currency": "人民幣", "symbol": "¥ 或 元", "iso_code": "CNY", "fractional_unit": "角、分", "number_base": "10、100"}, {"country": "Colombia", "currency": "哥倫比亞披索", "symbol": "$", "iso_code": "COP", "fractional_unit": "分", "number_base": "100"}, {"country": "Comoros", "currency": "科摩羅法郎", "symbol": "Fr", "iso_code": "KMF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "剛果民主共和國", "currency": "剛果法郎", "symbol": "Fr", "iso_code": "CDF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Congo, Republic of the", "currency": "中非法郎", "symbol": "Fr", "iso_code": "XAF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Cook Islands", "currency": "庫克群島元", "symbol": "$", "iso_code": "CKD", "fractional_unit": "分", "number_base": "100"}, {"country": "Cook Islands", "currency": "新西蘭元", "symbol": "$", "iso_code": "NZD", "fractional_unit": "分", "number_base": "100"}, {"country": "Costa Rica", "currency": "哥斯達黎加科朗", "symbol": "₡", "iso_code": "CRC", "fractional_unit": "分", "number_base": "100"}, {"country": "Côte d'Ivoire", "currency": "非洲金融共同体法郎", "symbol": "Fr", "iso_code": "XOF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Croatia", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Cuba", "currency": "古巴比索", "symbol": "$", "iso_code": "CUP", "fractional_unit": "分", "number_base": "100"}, {"country": "Cuba", "currency": "比特幣", "symbol": "₿", "iso_code": "BTC", "fractional_unit": "satoshi", "number_base": "100000000"}, {"country": "Curaçao", "currency": "荷屬安的列斯盾", "symbol": "ƒ", "iso_code": "ANG", "fractional_unit": "分", "number_base": "100"}, {"country": "Cyprus", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Czech Republic", "currency": "捷克克朗", "symbol": "Kč", "iso_code": "CZK", "fractional_unit": "赫勒", "number_base": "100"}, {"country": "Denmark", "currency": "丹麥克朗", "symbol": "kr", "iso_code": "DKK", "fractional_unit": "歐爾", "number_base": "100"}, {"country": "Djibouti", "currency": "吉布堤法郎", "symbol": "Fr", "iso_code": "DJF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Dominica", "currency": "東加勒比元", "symbol": "$", "iso_code": "XCD", "fractional_unit": "分", "number_base": "100"}, {"country": "Dominican Republic", "currency": "多明尼加比索", "symbol": "$", "iso_code": "DOP", "fractional_unit": "分", "number_base": "100"}, {"country": "East Timor", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Ecuador", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Egypt", "currency": "埃及鎊", "symbol": "£ 或 ج.م", "iso_code": "EGP", "fractional_unit": "皮亞斯特", "number_base": "100"}, {"country": "El Salvador", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "El Salvador", "currency": "比特幣", "symbol": "₿", "iso_code": "BTC", "fractional_unit": "satoshi", "number_base": "100000000"}, {"country": "Equatorial Guinea", "currency": "中非法郎", "symbol": "Fr", "iso_code": "XAF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Eritrea", "currency": "厄立特里亞納克法", "symbol": "Nfk", "iso_code": "ERN", "fractional_unit": "分", "number_base": "100"}, {"country": "Estonia", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Eswatini", "currency": "史瓦帝尼里蘭吉尼", "symbol": "L", "iso_code": "SZL", "fractional_unit": "分", "number_base": "100"}, {"country": "Eswatini", "currency": "南非蘭特", "symbol": "R", "iso_code": "ZAR", "fractional_unit": "分", "number_base": "100"}, {"country": "Ethiopia", "currency": "衣索比亞比爾", "symbol": "Br", "iso_code": "ETB", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Falkland Islands", "currency": "福克蘭群島鎊", "symbol": "£", "iso_code": "FKP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Faroe Islands", "currency": "丹麥克朗", "symbol": "kr", "iso_code": "DKK", "fractional_unit": "歐爾", "number_base": "100"}, {"country": "Faroe Islands", "currency": "法羅群島克朗", "symbol": "kr", "iso_code": "FOK", "fractional_unit": "歐爾", "number_base": "100"}, {"country": "Fiji", "currency": "斐濟元", "symbol": "$", "iso_code": "FJD", "fractional_unit": "分", "number_base": "100"}, {"country": "Finland", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "France", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "French Polynesia", "currency": "太平洋法郎", "symbol": "₣", "iso_code": "XPF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Gabon", "currency": "非洲金融共同體法郎", "symbol": "Fr", "iso_code": "XAF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Gambia|name=岡比亞", "currency": "甘比亞達拉西", "symbol": "D", "iso_code": "GMD", "fractional_unit": "布圖", "number_base": "100"}, {"country": "Georgia", "currency": "格鲁吉亚拉里", "symbol": "₾", "iso_code": "GEL", "fractional_unit": "特瑞", "number_base": "100"}, {"country": "Germany", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Ghana", "currency": "迦納塞地", "symbol": "₵", "iso_code": "GHS", "fractional_unit": "比塞瓦", "number_base": "100"}, {"country": "Gibraltar", "currency": "直布羅陀鎊", "symbol": "£", "iso_code": "GIP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Greece", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Grenada", "currency": "東加勒比元", "symbol": "$", "iso_code": "XCD", "fractional_unit": "分", "number_base": "100"}, {"country": "Guatemala", "currency": "瓜地馬拉格查爾", "symbol": "Q", "iso_code": "GTQ", "fractional_unit": "分", "number_base": "100"}, {"country": "Guernsey", "currency": "根西鎊", "symbol": "£", "iso_code": "GGP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Guernsey", "currency": "英镑", "symbol": "£", "iso_code": "GBP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Guinea", "currency": "幾內亞法郎", "symbol": "Fr", "iso_code": "GNF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Guinea-Bissau", "currency": "非洲金融共同體法郎", "symbol": "Fr", "iso_code": "XOF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Guyana", "currency": "圭亞那元", "symbol": "$", "iso_code": "GYD", "fractional_unit": "分", "number_base": "100"}, {"country": "Haiti", "currency": "海地古德", "symbol": "G", "iso_code": "HTG", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Honduras", "currency": "洪都拉斯倫皮拉", "symbol": "L", "iso_code": "HNL", "fractional_unit": "分", "number_base": "100"}, {"country": "Hungary", "currency": "匈牙利福林", "symbol": "Ft", "iso_code": "HUF", "fractional_unit": "菲勒", "number_base": "100"}, {"country": "Iceland", "currency": "冰島克朗", "symbol": "kr", "iso_code": "ISK", "fractional_unit": "冰島分", "number_base": "100"}, {"country": "India", "currency": "印度盧比", "symbol": "₹", "iso_code": "INR", "fractional_unit": "派砂", "number_base": "100"}, {"country": "Indonesia", "currency": "印度尼西亞盧比", "symbol": "Rp", "iso_code": "IDR", "fractional_unit": "分", "number_base": "100"}, {"country": "Iran", "currency": "伊朗里亞爾", "symbol": "﷼", "iso_code": "IRR", "fractional_unit": "第納爾", "number_base": "100"}, {"country": "Iraq", "currency": "伊拉克第納爾", "symbol": "ع.د", "iso_code": "IQD", "fractional_unit": "費爾", "number_base": "1000"}, {"country": "Ireland", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Isle of Man", "currency": "曼島鎊", "symbol": "£", "iso_code": "IMP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Isle of Man", "currency": "英镑", "symbol": "£", "iso_code": "GBP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Israel", "currency": "以色列新謝克爾", "symbol": "₪", "iso_code": "ILS", "fractional_unit": "阿哥拉", "number_base": "100"}, {"country": "Italy", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Jamaica", "currency": "牙買加元", "symbol": "$", "iso_code": "JMD", "fractional_unit": "分", "number_base": "100"}, {"country": "Japan", "currency": "日元", "symbol": "¥ 或 円", "iso_code": "JPY", "fractional_unit": "錢、厘", "number_base": "100、1000"}, {"country": "Jersey", "currency": "澤西鎊", "symbol": "£", "iso_code": "JEP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Jersey", "currency": "英镑", "symbol": "£", "iso_code": "GBP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Jordan", "currency": "約旦第納爾", "symbol": "د.ا", "iso_code": "JOD", "fractional_unit": "皮亚斯特", "number_base": "100"}, {"country": "Kazakhstan", "currency": "哈薩克堅戈", "symbol": "₸", "iso_code": "KZT", "fractional_unit": "泰因", "number_base": "100"}, {"country": "Kenya", "currency": "肯亞先令", "symbol": "Sh", "iso_code": "KES", "fractional_unit": "分", "number_base": "100"}, {"country": "Kiribati", "currency": "基里巴斯元", "symbol": "$", "iso_code": "KID", "fractional_unit": "分", "number_base": "100"}, {"country": "Kiribati", "currency": "澳元", "symbol": "$", "iso_code": "AUD", "fractional_unit": "分", "number_base": "100"}, {"country": "North Korea|name=北韓", "currency": "朝鮮圓", "symbol": "₩", "iso_code": "KPW", "fractional_unit": "錢", "number_base": "100"}, {"country": "South Korea|name=南韓", "currency": "韓圓", "symbol": "₩", "iso_code": "KRW", "fractional_unit": "錢", "number_base": "100"}, {"country": "Kosovo", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Kuwait", "currency": "科威特第納爾", "symbol": "د.ك", "iso_code": "KWD", "fractional_unit": "費爾", "number_base": "1000"}, {"country": "Kyrgyzstan", "currency": "吉尔吉斯斯坦索姆", "symbol": "с", "iso_code": "KGS", "fractional_unit": "提因/泰因", "number_base": "100"}, {"country": "Laos", "currency": "寮國基普", "symbol": "₭", "iso_code": "LAK", "fractional_unit": "阿特", "number_base": "100"}, {"country": "Latvia", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Lebanon", "currency": "黎巴嫩鎊", "symbol": "ل.ل", "iso_code": "LBP", "fractional_unit": "派砂", "number_base": "100"}, {"country": "Lesotho", "currency": "萊索托洛蒂", "symbol": "L", "iso_code": "LSL", "fractional_unit": "洛蒂", "number_base": "100"}, {"country": "Lesotho", "currency": "南非蘭特", "symbol": "R", "iso_code": "ZAR", "fractional_unit": "分", "number_base": "100"}, {"country": "Liberia", "currency": "賴比瑞亞元", "symbol": "$", "iso_code": "LRD", "fractional_unit": "分", "number_base": "100"}, {"country": "Libya", "currency": "利比亞第納爾", "symbol": "ل.د", "iso_code": "LYD", "fractional_unit": "迪拉姆", "number_base": "1000"}, {"country": "Liechtenstein", "currency": "瑞士法郎", "symbol": "Fr.", "iso_code": "CHF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Lithuania", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Luxembourg", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "MAC", "currency": "澳門元", "symbol": "ptc", "iso_code": "MOP", "fractional_unit": "毫、仙", "number_base": "10、100"}, {"country": "MAC", "currency": "港幣", "symbol": "$", "iso_code": "HKD", "fractional_unit": "毫、分", "number_base": "10、100"}, {"country": "Madagascar", "currency": "馬達加斯加阿里亞里", "symbol": "Ar", "iso_code": "MGA", "fractional_unit": "伊蘭比蘭賈", "number_base": "5"}, {"country": "Malawi", "currency": "馬拉威克瓦查", "symbol": "MK", "iso_code": "MWK", "fractional_unit": "坦巴拉", "number_base": "100"}, {"country": "Malaysia", "currency": "馬來西亞令吉", "symbol": "RM", "iso_code": "MYR", "fractional_unit": "仙", "number_base": "100"}, {"country": "Maldives", "currency": "馬爾代夫拉菲亞", "symbol": ".ރ", "iso_code": "MVR", "fractional_unit": "拉列", "number_base": "100"}, {"country": "Mali", "currency": "非洲金融共同體法郎", "symbol": "Fr", "iso_code": "XOF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Malta", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Marshall Islands", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Mauritania", "currency": "毛里塔尼亞烏吉亞", "symbol": "UM", "iso_code": "MRU", "fractional_unit": "烏吉亞", "number_base": "5"}, {"country": "Mauritius", "currency": "毛里求斯盧比", "symbol": "₨", "iso_code": "MUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Mexico", "currency": "墨西哥比索", "symbol": "$", "iso_code": "MXN", "fractional_unit": "分", "number_base": "100"}, {"country": "Federated States of Micronesia|name=密克羅尼西亞聯邦", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Moldova", "currency": "摩爾多瓦列伊", "symbol": "L", "iso_code": "MDL", "fractional_unit": "巴尼", "number_base": "100"}, {"country": "Monaco", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Mongolia", "currency": "蒙古图格里克", "symbol": "₮", "iso_code": "MNT", "fractional_unit": "蒙戈", "number_base": "100"}, {"country": "Montenegro", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Montserrat", "currency": "東加勒比元", "symbol": "$", "iso_code": "XCD", "fractional_unit": "分", "number_base": "100"}, {"country": "Morocco", "currency": "摩洛哥迪爾汗", "symbol": "د.م.", "iso_code": "MAD", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Mozambique", "currency": "莫桑比克梅蒂卡爾", "symbol": "MT", "iso_code": "MZN", "fractional_unit": "分", "number_base": "100"}, {"country": "Myanmar", "currency": "緬元", "symbol": "Ks", "iso_code": "MMK", "fractional_unit": "分", "number_base": "100"}, {"country": "Namibia", "currency": "納米比亞元", "symbol": "$", "iso_code": "NAD", "fractional_unit": "分", "number_base": "100"}, {"country": "Namibia", "currency": "南非蘭特", "symbol": "R", "iso_code": "ZAR", "fractional_unit": "分", "number_base": "100"}, {"country": "Nauru", "currency": "澳元", "symbol": "$", "iso_code": "AUD", "fractional_unit": "分", "number_base": "100"}, {"country": "Nepal", "currency": "尼泊爾盧比", "symbol": "रू", "iso_code": "NPR", "fractional_unit": "派砂", "number_base": "100"}, {"country": "Netherlands", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "New Caledonia", "currency": "太平洋法郎", "symbol": "₣", "iso_code": "XPF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "New Zealand", "currency": "新西蘭元", "symbol": "$", "iso_code": "NZD", "fractional_unit": "分", "number_base": "100"}, {"country": "Nicaragua", "currency": "尼加拉瓜科多巴", "symbol": "C$", "iso_code": "NIO", "fractional_unit": "分", "number_base": "100"}, {"country": "Niger", "currency": "非洲金融共同體法郎", "symbol": "Fr", "iso_code": "XOF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Nigeria", "currency": "奈及利亞奈拉", "symbol": "₦", "iso_code": "NGN", "fractional_unit": "考包", "number_base": "100"}, {"country": "Niue", "currency": "新西蘭元", "symbol": "$", "iso_code": "NZD", "fractional_unit": "分", "number_base": "100"}, {"country": "North Macedonia", "currency": "北馬其頓代納爾", "symbol": "ден", "iso_code": "MKD", "fractional_unit": "德尼", "number_base": "100"}, {"country": "Northern Cyprus", "currency": "土耳其里拉", "symbol": "₺", "iso_code": "TRY", "fractional_unit": "新庫魯", "number_base": "100"}, {"country": "Norway", "currency": "挪威克朗", "symbol": "kr", "iso_code": "NOK", "fractional_unit": "歐爾", "number_base": "100"}, {"country": "Oman", "currency": "阿曼里亞爾", "symbol": "ر.ع.", "iso_code": "OMR", "fractional_unit": "貝沙", "number_base": "1000"}, {"country": "Pakistan", "currency": "巴基斯坦盧比", "symbol": "₨", "iso_code": "PKR", "fractional_unit": "派砂", "number_base": "100"}, {"country": "Palau", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "State of Palestine|name=巴勒斯坦", "currency": "以色列新謝克爾", "symbol": "₪", "iso_code": "ILS", "fractional_unit": "阿高洛", "number_base": "100"}, {"country": "State of Palestine|name=巴勒斯坦", "currency": "約旦第納爾", "symbol": "د.ا", "iso_code": "JOD", "fractional_unit": "皮阿斯特", "number_base": "100"}, {"country": "Panama", "currency": "巴拿馬巴波亞", "symbol": "B/.", "iso_code": "PAB", "fractional_unit": "分", "number_base": "100"}, {"country": "Panama", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Papua New Guinea", "currency": "巴布亞紐幾內亞基那", "symbol": "K", "iso_code": "PGK", "fractional_unit": "托伊", "number_base": "100"}, {"country": "Paraguay", "currency": "巴拉圭瓜拉尼", "symbol": "₲", "iso_code": "PYG", "fractional_unit": "分", "number_base": "100"}, {"country": "Peru", "currency": "秘魯新索爾", "symbol": "S/.", "iso_code": "PEN", "fractional_unit": "分", "number_base": "100"}, {"country": "Philippines", "currency": "菲律賓披索", "symbol": "₱", "iso_code": "PHP", "fractional_unit": "分", "number_base": "100"}, {"country": "Pitcairn Islands", "currency": "新西蘭元", "symbol": "$", "iso_code": "NZD", "fractional_unit": "分", "number_base": "100"}, {"country": "Pitcairn Islands", "currency": "皮特凱恩群島元", "symbol": "$", "iso_code": "PND", "fractional_unit": "分", "number_base": "100"}, {"country": "Poland", "currency": "波蘭茲羅提", "symbol": "zł", "iso_code": "PLN", "fractional_unit": "格羅茲", "number_base": "100"}, {"country": "Portugal", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Qatar", "currency": "卡達里亞爾", "symbol": "ر.ق", "iso_code": "QAR", "fractional_unit": "迪拉姆", "number_base": "100"}, {"country": "Romania", "currency": "羅馬尼亞列伊", "symbol": "lei", "iso_code": "RON", "fractional_unit": "新巴尼", "number_base": "100"}, {"country": "Russia", "currency": "俄羅斯盧布", "symbol": "₽", "iso_code": "RUB", "fractional_unit": "戈比", "number_base": "100"}, {"country": "Rwanda", "currency": "卢旺达法郎", "symbol": "Fr", "iso_code": "RWF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Saba", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "阿拉伯撒哈拉民主共和国", "currency": "阿爾及利亞第納爾", "symbol": "د.ج", "iso_code": "DZD", "fractional_unit": "生丁", "number_base": "100"}, {"country": "阿拉伯撒哈拉民主共和国", "currency": "毛里塔尼亞烏吉亞", "symbol": "UM", "iso_code": "MRU", "fractional_unit": "烏吉亞", "number_base": "5"}, {"country": "阿拉伯撒哈拉民主共和国", "currency": "摩洛哥迪拉姆", "symbol": "د. م.", "iso_code": "MAD", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Saint Helena", "currency": "聖赫勒拿鎊", "symbol": "£", "iso_code": "SHP", "fractional_unit": "便士", "number_base": "100"}, {"country": "Saint Kitts and Nevis", "currency": "東加勒比元", "symbol": "$", "iso_code": "XCD", "fractional_unit": "分", "number_base": "100"}, {"country": "Saint Lucia", "currency": "東加勒比元", "symbol": "$", "iso_code": "XCD", "fractional_unit": "分", "number_base": "100"}, {"country": "Saint Vincent and the Grenadines", "currency": "東加勒比元", "symbol": "$", "iso_code": "XCD", "fractional_unit": "分", "number_base": "100"}, {"country": "Samoa", "currency": "薩摩亞塔拉", "symbol": "T", "iso_code": "WST", "fractional_unit": "分", "number_base": "100"}, {"country": "San Marino", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "São Tomé and Príncipe", "currency": "聖多美和普林西比多布拉", "symbol": "Db", "iso_code": "STN", "fractional_unit": "分", "number_base": "100"}, {"country": "Saudi Arabia", "currency": "沙特里亞爾", "symbol": "20x20px", "iso_code": "SAR", "fractional_unit": "哈拉拉", "number_base": "100"}, {"country": "Senegal", "currency": "非洲金融共同體法郎", "symbol": "Fr", "iso_code": "XOF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Serbia", "currency": "塞爾維亞第納爾", "symbol": "дин. 或 din.", "iso_code": "RSD", "fractional_unit": "帕拉", "number_base": "100"}, {"country": "Seychelles", "currency": "塞席爾盧比", "symbol": "₨", "iso_code": "SCR", "fractional_unit": "分", "number_base": "100"}, {"country": "Sierra Leone", "currency": "塞拉利昂利昂", "symbol": "Le", "iso_code": "SLL", "fractional_unit": "分", "number_base": "100"}, {"country": "Singapore", "currency": "新加坡元", "symbol": "$", "iso_code": "SGD", "fractional_unit": "分", "number_base": "100"}, {"country": "Singapore", "currency": "汶萊元", "symbol": "$", "iso_code": "BND", "fractional_unit": "分", "number_base": "100"}, {"country": "Sint Eustatius", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Sint Maarten", "currency": "荷屬安的列斯盾", "symbol": "ƒ", "iso_code": "ANG", "fractional_unit": "分", "number_base": "100"}, {"country": "Slovakia", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Slovenia", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Solomon Islands", "currency": "所羅門群島元", "symbol": "$", "iso_code": "SBD", "fractional_unit": "分", "number_base": "100"}, {"country": "Somalia", "currency": "索馬利亞先令", "symbol": "Sh", "iso_code": "SOS", "fractional_unit": "分", "number_base": "100"}, {"country": "Somaliland", "currency": "索馬里蘭先令", "symbol": "Sl", "iso_code": "SLS", "fractional_unit": "分", "number_base": "100"}, {"country": "South Africa", "currency": "南非蘭特", "symbol": "R", "iso_code": "ZAR", "fractional_unit": "分", "number_base": "100"}, {"country": "South Ossetia", "currency": "俄罗斯卢布", "symbol": "₽", "iso_code": "RUB", "fractional_unit": "戈比", "number_base": "100"}, {"country": "Spain", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "South Sudan", "currency": "南蘇丹鎊", "symbol": "£", "iso_code": "SSP", "fractional_unit": "皮阿斯特", "number_base": "100"}, {"country": "Sri Lanka", "currency": "斯里蘭卡盧比", "symbol": "Rs、රු 或 ரூ", "iso_code": "LKR", "fractional_unit": "分", "number_base": "100"}, {"country": "Sudan", "currency": "蘇丹鎊", "symbol": "", "iso_code": "SDG", "fractional_unit": "皮阿斯特", "number_base": "100"}, {"country": "Suriname", "currency": "蘇里南元", "symbol": "$", "iso_code": "SRD", "fractional_unit": "分", "number_base": "100"}, {"country": "Sweden", "currency": "瑞典克朗", "symbol": "kr", "iso_code": "SEK", "fractional_unit": "歐爾", "number_base": "100"}, {"country": "Switzerland", "currency": "瑞士法郎", "symbol": "Fr.", "iso_code": "CHF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Syria", "currency": "敘利亞鎊", "symbol": "£ 或 ل.س", "iso_code": "SYP", "fractional_unit": "派砂", "number_base": "100"}, {"country": "Taiwan", "currency": "新台幣", "symbol": "NTD、NT$", "iso_code": "TWD", "fractional_unit": "分", "number_base": "100"}, {"country": "Tajikistan", "currency": "塔吉克斯坦索莫尼", "symbol": "ЅМ", "iso_code": "TJS", "fractional_unit": "迪拉姆", "number_base": "100"}, {"country": "Tanzania", "currency": "坦桑尼亞先令", "symbol": "Sh", "iso_code": "TZS", "fractional_unit": "分", "number_base": "100"}, {"country": "Thailand", "currency": "泰銖", "symbol": "฿", "iso_code": "THB", "fractional_unit": "撒丹", "number_base": "100"}, {"country": "Togo", "currency": "非洲金融共同體法郎", "symbol": "Fr", "iso_code": "XOF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Tonga", "currency": "東加潘加", "symbol": "T$", "iso_code": "TOP", "fractional_unit": "分", "number_base": "100"}, {"country": "Transnistria", "currency": "德涅斯特河沿岸盧布", "symbol": "р.", "iso_code": "PRB", "fractional_unit": "戈比", "number_base": "100"}, {"country": "Trinidad and Tobago", "currency": "特立尼達和多巴哥元", "symbol": "$", "iso_code": "TTD", "fractional_unit": "分", "number_base": "100"}, {"country": "Tunisia", "currency": "突尼西亞第納爾", "symbol": "د.ت", "iso_code": "TND", "fractional_unit": "米利姆", "number_base": "1000"}, {"country": "Turkey", "currency": "土耳其里拉", "symbol": "₺", "iso_code": "TRY", "fractional_unit": "新庫魯", "number_base": "100"}, {"country": "Turkmenistan", "currency": "土庫曼斯坦馬納特", "symbol": "m", "iso_code": "TMT", "fractional_unit": "堅戈", "number_base": "100"}, {"country": "Turks and Caicos Islands", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Tuvalu", "currency": "圖瓦盧元", "symbol": "$", "iso_code": "TVD", "fractional_unit": "分", "number_base": "100"}, {"country": "Tuvalu", "currency": "澳元", "symbol": "$", "iso_code": "AUD", "fractional_unit": "分", "number_base": "100"}, {"country": "Uganda", "currency": "烏干達先令", "symbol": "Sh", "iso_code": "UGX", "fractional_unit": "分", "number_base": "100"}, {"country": "Ukraine", "currency": "乌克兰格里夫纳", "symbol": "₴", "iso_code": "UAH", "fractional_unit": "戈比", "number_base": "100"}, {"country": "Ukraine", "currency": "俄羅斯盧布", "symbol": "₽", "iso_code": "RUB", "fractional_unit": "戈比", "number_base": "100"}, {"country": "United Arab Emirates", "currency": "阿联酋迪拉姆", "symbol": "د.إ", "iso_code": "AED", "fractional_unit": "費爾", "number_base": "100"}, {"country": "United Kingdom", "currency": "英镑", "symbol": "£", "iso_code": "GBP", "fractional_unit": "便士", "number_base": "100"}, {"country": "United States", "currency": "美元", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}, {"country": "Uruguay", "currency": "烏拉圭比索", "symbol": "$", "iso_code": "UYU", "fractional_unit": "分", "number_base": "100"}, {"country": "Uzbekistan", "currency": "烏茲別克斯坦索姆", "symbol": "so'm 或 сўм", "iso_code": "UZS", "fractional_unit": "泰因", "number_base": "100"}, {"country": "Vanuatu", "currency": "瓦努阿圖瓦圖", "symbol": "Vt", "iso_code": "VUV", "fractional_unit": "", "number_base": ""}, {"country": "Vatican City", "currency": "歐元", "symbol": "€", "iso_code": "EUR", "fractional_unit": "分", "number_base": "100"}, {"country": "Venezuela", "currency": "委內瑞拉玻利瓦爾", "symbol": "Bs.S. 或 Bs.", "iso_code": "VES", "fractional_unit": "分", "number_base": "100"}, {"country": "Vietnam", "currency": "越南盾", "symbol": "₫", "iso_code": "VND", "fractional_unit": "毫", "number_base": "10"}, {"country": "Wallis and Futuna", "currency": "太平洋法郎", "symbol": "₣", "iso_code": "XPF", "fractional_unit": "生丁", "number_base": "100"}, {"country": "Yemen", "currency": "葉門里亞爾", "symbol": "ر.ي", "iso_code": "YER", "fractional_unit": "費爾", "number_base": "100"}, {"country": "Zambia", "currency": "尚比亞克瓦查", "symbol": "ZK", "iso_code": "ZMW", "fractional_unit": "恩韋", "number_base": "100"}, {"country": "Zimbabwe", "currency": "美元（事实上）", "symbol": "$", "iso_code": "USD", "fractional_unit": "分", "number_base": "100"}];
+        
+        // --- State Management ---
+        let currentMode = 'dashboard';
+        let currentQuestion = null;
+        let score = 0;
+        let questionCount = 0;
+        let isAnswered = false;
+
+        // --- DOM Elements ---
+        const views = {
+            dashboard: document.getElementById('dashboard-view'),
+            quiz: document.getElementById('quiz-view')
+        };
+        const buttons = {
+            dashboard: document.getElementById('btn-dashboard'),
+            quiz: document.getElementById('btn-quiz')
+        };
+        
+        // --- Init ---
+        function init() {
+            renderCards(currencyData);
+            lucide.createIcons();
+        }
+
+        // --- Mode Switching ---
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            // Toggle Views
+            Object.keys(views).forEach(key => {
+                if (key === mode) {
+                    views[key].classList.remove('hidden');
+                    buttons[key].classList.add('active');
+                } else {
+                    views[key].classList.add('hidden');
+                    buttons[key].classList.remove('active');
+                }
+            });
+
+            if (mode === 'quiz' && !currentQuestion) {
+                nextQuestion();
+            }
+        }
+        
+        // export to global for onclick
+        window.switchMode = switchMode;
+
+        // --- Dashboard Logic ---
+        const cardGrid = document.getElementById('cardGrid');
+        const searchInput = document.getElementById('searchInput');
+        const emptyState = document.getElementById('emptyState');
+        const statsEl = document.getElementById('stats');
+
+        function renderCards(data) {
+            cardGrid.innerHTML = '';
+            statsEl.innerText = `資料庫共 ${data.length} 筆貨幣資訊`;
+
+            if (data.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            data.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-6 flex flex-col justify-between animate-fade-in group';
+                card.style.animationDelay = `${Math.min(index * 0.03, 0.5)}s`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-400 px-2 py-1 rounded bg-blue-500/10 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                                ${item.iso_code || 'N/A'}
+                            </span>
+                            <span class="text-3xl font-bold text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all">${item.symbol || ''}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1 leading-snug">${item.country}</h3>
+                        <p class="text-slate-400 font-medium mb-4">${item.currency}</p>
+                    </div>
+                    <div class="space-y-2 pt-4 border-t border-white/5 text-xs text-slate-500 font-mono">
+                        <div class="flex justify-between items-center">
+                            <span>輔助單位</span>
+                            <span class="text-slate-300 bg-slate-800/50 px-2 py-0.5 rounded">${item.fractional_unit || '無'}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>進位制</span>
+                            <span class="text-slate-300">${item.number_base || '-'}</span>
+                        </div>
+                    </div>
+                `;
+                cardGrid.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = currencyData.filter(item => 
+                item.country.toLowerCase().includes(term) ||
+                item.currency.toLowerCase().includes(term) ||
+                item.iso_code.toLowerCase().includes(term) ||
+                (item.fractional_unit && item.fractional_unit.toLowerCase().includes(term))
+            );
+            renderCards(filtered);
+        });
+
+        // --- Quiz Logic ---
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function generateQuestion() {
+            // 隨機選擇題型
+            // 0: Country -> ISO Code (代碼記憶)
+            // 1: Currency -> Fractional Unit (輔助制度記憶)
+            // 2: Symbol -> Country (符號記憶)
+            const type = Math.random() > 0.4 ? 0 : (Math.random() > 0.5 ? 1 : 2);
+            
+            const target = getRandomItem(currencyData);
+            let question = {};
+            
+            // 確保資料有效性，否則重抽
+            if (type === 1 && (!target.fractional_unit || target.fractional_unit === '無')) return generateQuestion();
+            if (type === 2 && !target.symbol) return generateQuestion();
+
+            if (type === 0) {
+                question = {
+                    category: "ISO 代碼記憶",
+                    text: `請問 <span class="text-blue-400">${target.country}</span> 的貨幣 ISO 代碼是什麼？`,
+                    hint: target.currency,
+                    correct: target.iso_code,
+                    key: 'iso_code'
+                };
+            } else if (type === 1) {
+                 question = {
+                    category: "輔助制度與單位",
+                    text: `貨幣 <span class="text-blue-400">${target.currency}</span> 的輔助單位是什麼？`,
+                    hint: `1 ${target.currency} = ${target.number_base} ...`,
+                    correct: target.fractional_unit,
+                    key: 'fractional_unit'
+                };
+            } else {
+                question = {
+                    category: "貨幣符號識別",
+                    text: `符號 <span class="text-yellow-400 text-5xl align-middle mx-2">${target.symbol}</span> 是哪個國家的貨幣？`,
+                    hint: target.iso_code,
+                    correct: target.country,
+                    key: 'country'
+                };
+            }
+
+            // 產生選項
+            const options = new Set();
+            options.add(question.correct);
+            while(options.size < 4) {
+                const distractor = getRandomItem(currencyData)[question.key];
+                if (distractor && distractor !== question.correct) {
+                    options.add(distractor);
+                }
+            }
+
+            return {
+                ...question,
+                options: Array.from(options).sort(() => Math.random() - 0.5)
+            };
+        }
+
+        function nextQuestion() {
+            isAnswered = false;
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('feedback-msg').classList.add('hidden');
+            
+            questionCount++;
+            document.getElementById('q-number').innerText = questionCount;
+            
+            currentQuestion = generateQuestion();
+            
+            // Render
+            document.getElementById('q-category').innerText = currentQuestion.category;
+            document.getElementById('q-text').innerHTML = currentQuestion.text;
+            document.getElementById('q-hint').innerText = currentQuestion.hint;
+            
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+            
+            currentQuestion.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option glass-card p-4 rounded-xl text-lg font-semibold text-slate-200 hover:text-white text-left';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+        window.nextQuestion = nextQuestion;
+
+        function checkAnswer(selected, btnElement) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const isCorrect = selected === currentQuestion.correct;
+            const options = document.querySelectorAll('.quiz-option');
+
+            options.forEach(opt => {
+                if (opt.innerText === currentQuestion.correct) {
+                    opt.classList.add('correct');
+                    opt.innerHTML += ' <i data-lucide="check-circle" class="inline w-5 h-5 ml-2 float-right"></i>';
+                } else if (opt === btnElement && !isCorrect) {
+                    opt.classList.add('wrong');
+                    opt.innerHTML += ' <i data-lucide="x-circle" class="inline w-5 h-5 ml-2 float-right"></i>';
+                }
+                opt.style.cursor = 'default';
+            });
+
+            const feedback = document.getElementById('feedback-msg');
+            feedback.classList.remove('hidden');
+            
+            if (isCorrect) {
+                score += 10;
+                feedback.innerText = "🎉 答對了！";
+                feedback.className = "mt-4 text-center font-bold text-lg text-green-400 animate-bounce";
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+                
+                // Auto next question after short delay
+                setTimeout(() => {
+                    nextQuestion();
+                }, 800);
+            } else {
+                feedback.innerText = "😅 哎呀，下次加油！";
+                feedback.className = "mt-4 text-center font-bold text-lg text-red-400";
+                document.getElementById('next-btn').classList.remove('hidden');
+            }
+
+            document.getElementById('score-display').innerText = score;
+            lucide.createIcons();
+        }
+
+        // Run Init
+        init();
+
+    </script>
+</body>
+</html>
